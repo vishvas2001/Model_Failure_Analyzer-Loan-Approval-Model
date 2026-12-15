@@ -1,0 +1,21 @@
+[project]
+name = "model-failure-analyzer"
+version = "0.1.0"
+description = "Machine learning model comparison and failure analysis for loan approval predictions"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+    "streamlit>=1.68.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]

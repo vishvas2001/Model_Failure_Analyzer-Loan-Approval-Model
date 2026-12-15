@@ -22,34 +22,52 @@ RANDOM_STATE = 42
 def load_and_preprocess():
     df = pd.read_csv(DATA_PATH)
 
-    # clean column names
+    # Normalize column names
     df.columns = df.columns.str.strip()
 
-    # drop non-predictive column
+    # Remove non-predictive identifier
     df = df.drop("loan_id", axis=1)
 
-    # encode categorical features
+    # Normalize categorical values
+    categorical_columns = [
+        "education",
+        "self_employed",
+        TARGET_COL,
+    ]
+
+    for column in categorical_columns:
+        df[column] = df[column].str.strip()
+
+    # Encode categorical features
     df["education"] = df["education"].map({
         "Graduate": 1,
-        "Not Graduate": 0
+        "Not Graduate": 0,
     })
 
     df["self_employed"] = df["self_employed"].map({
         "Yes": 1,
-        "No": 0
+        "No": 0,
     })
 
-    # encode target
+    # Encode target
     df[TARGET_COL] = df[TARGET_COL].map({
         "Approved": 1,
-        "Rejected": 0
+        "Rejected": 0,
     })
 
+    # Validate preprocessing results
+    missing_values = df.isna().sum()
+    invalid_columns = missing_values[missing_values > 0]
+
+    if not invalid_columns.empty:
+        raise ValueError(
+            f"Missing values after preprocessing:\n{invalid_columns}"
+        )
+
     X = df.drop(TARGET_COL, axis=1)
-    y = df[TARGET_COL]
+    y = df[TARGET_COL].astype(int)
 
     return X, y
-
 
 # -----------------------------
 # FAST MODEL CONFIGS (DEPLOYMENT)
